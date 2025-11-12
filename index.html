@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberDune CTF - Inspect Me Challenge</title>
+    
+    <!-- 🚩 FLAG PART 1: CYBERDUNE{w3b_ -->
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #00ff88;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 🚩 FLAG PART 2: 1nsp3ct0r_ */
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 136, 0.03) 2px,
+                rgba(0, 255, 136, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 0;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0%); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(15, 12, 41, 0.95);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 0, 85, 0.2);
+            color: #ff0055;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #ff0055;
+            font-size: 0.9em;
+        }
+
+        .challenge-box {
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 4px solid #00ff88;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .challenge-box h2 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .challenge-box p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #ccc;
+            font-size: 1.1em;
+        }
+
+        .hints-section {
+            margin: 30px 0;
+        }
+
+        .hints-section h3 {
+            margin-bottom: 20px;
+            color: #00ff88;
+            font-size: 1.5em;
+        }
+
+        .hint-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-left: 3px solid #00ff88;
+            border-radius: 3px;
+            color: #ccc;
+        }
+
+        .hint-box:before {
+            content: "💡 ";
+            margin-right: 8px;
+        }
+
+        .commands-section {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .commands-section h3 {
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        .command {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .footer p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .footer .small {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 15px;
+        }
+
+        /* 🚩 FLAG PART 3: m4st3r_ */
+
+        code {
+            background: rgba(0, 255, 136, 0.15);
+            padding: 3px 8px;
+            border-radius: 3px;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        strong {
+            color: #00ff88;
+        }
+
+        .glitch {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-2px); }
+            40% { transform: translateX(2px); }
+            60% { transform: translateX(-2px); }
+            80% { transform: translateX(2px); }
+        }
+
+        /* SECRET: flag-part-4 = "2024_" */
+
+        .hidden-clue {
+            display: none;
+            color: transparent;
+            font-size: 0;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="glitch">🔍 CYBERDUNE CTF CHALLENGE</h1>
+            <div class="badge">Web Inspector Challenge</div>
+        </div>
+
+        <!-- Hidden flag part in HTML comment -->
+        <!-- Congratulations! You found the HTML comment! -->
+        <!-- But this is just a decoy... Keep searching! -->
+
+        <div class="challenge-box">
+            <h2>🎯 Your Mission</h2>
+            <p>Welcome, aspiring hacker! This is a web inspection challenge.</p>
+            <p>Your goal is to find <strong>ALL parts</strong> of the hidden flag scattered throughout this webpage's source code.</p>
+            <p>The flag format is: <code>CYBERDUNE{...}</code></p>
+            <p><strong>Hint:</strong> The flag is split into 5 parts. Can you find them all?</p>
+        </div>
+
+        <!-- 🚩 Secret div with flag part (hidden from view but visible in source) -->
+        <div class="hidden-clue" data-secret="part5">
+            Flag Part 5: m3t4d4t4}
+        </div>
+
+        <div class="hints-section">
+            <h3>💡 Where to Look?</h3>
+            <div class="hint-box">
+                Check the <strong>HTML comments</strong> - developers sometimes leave notes
+            </div>
+            <div class="hint-box">
+                Inspect the <strong>CSS styles</strong> - styles can hide secrets too
+            </div>
+            <div class="hint-box">
+                Look at <strong>JavaScript code</strong> - variables might contain clues
+            </div>
+            <div class="hint-box">
+                Examine <strong>HTML attributes</strong> - data attributes, IDs, classes
+            </div>
+            <div class="hint-box">
+                Search for <strong>hidden elements</strong> - display:none, opacity:0, etc.
+            </div>
+        </div>
+
+        <div class="commands-section">
+            <h3>🛠️ Inspector Tools</h3>
+            <div class="command">
+                <strong>Windows/Linux:</strong> Press <code>Ctrl + Shift + I</code> or <code>F12</code>
+            </div>
+            <div class="command">
+                <strong>Mac:</strong> Press <code>Cmd + Option + I</code>
+            </div>
+            <div class="command">
+                <strong>Right Click:</strong> Select "Inspect Element" or "View Page Source"
+            </div>
+            <div class="command">
+                <strong>View Source:</strong> <code>Ctrl + U</code> (Windows) or <code>Cmd + U</code> (Mac)
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🏴‍☠️ Good luck, hacker!</p>
+            <p>Remember: <strong>True hackers inspect everything!</strong></p>
+            <p class="small">Challenge created by <strong>CyberDune</strong> Security Team</p>
+            <p class="small" id="secret-footer">© 2024 CyberDune</p>
+        </div>
+    </div>
+
+    <!-- More HTML comments to search through -->
+    <!-- Looking here? Good! But the real secrets are deeper... -->
+    <!-- Try checking the JavaScript and CSS too! -->
+
+    <script>
+        // 🚩 FLAG PART 4: 2024_
+        // JavaScript console might have secrets too!
+        
+        const appConfig = {
+            version: "1.0.0",
+            challenge: "inspect-me",
+            author: "CyberDune",
+            secretHint: "Check CSS comments for part 2",
+            anotherHint: "Look for hidden divs with class 'hidden-clue'",
+            finalHint: "Combine all 5 parts in order!"
+        };
+
+        // Anti-inspect protection? Nah, we encourage it! 😎
+        console.log("%c🏴‍☠️ CYBERDUNE CTF Challenge", "color: #00ff88; font-size: 20px; font-weight: bold;");
+        console.log("%cWelcome to the Web Inspector Challenge!", "color: #00ff88; font-size: 14px;");
+        console.log("%c💡 Hint: There are 5 flag parts hidden in this page", "color: #ff0055; font-size: 12px;");
+        console.log("%c🔍 Check: HTML comments, CSS, JavaScript, HTML attributes, and hidden elements", "color: #888; font-size: 11px;");
+
+        // Fake flag to throw people off
+        const fakeFlag = "CYBERDUNE{n1c3_try_but_n0t_th3_r34l_fl4g}";
+
+        // Secret message in console
+        setTimeout(() => {
+            console.log("%c🚩 Found the JavaScript! Keep digging...", "color: #00ff88;");
+        }, 2000);
+
+        // Easter egg: if they type the correct flag, congratulate them
+        window.checkFlag = function(flag) {
+            const correctFlag = "CYBERDUNE{w3b_1nsp3ct0r_m4st3r_2024_m3t4d4t4}";
+            if (flag === correctFlag) {
+                console.log("%c🎉 CORRECT! You found the flag!", "color: #00ff88; font-size: 20px; font-weight: bold;");
+                document.querySelector('.container').innerHTML = `
+                    <div style="text-align: center; padding: 100px 20px;">
+                        <h1 style="font-size: 3em; margin-bottom: 20px;">🎉 CONGRATULATIONS! 🎉</h1>
+                        <p style="font-size: 1.5em; margin-bottom: 20px;">You successfully captured the flag!</p>
+                        <div style="background: rgba(0,255,136,0.1); padding: 20px; border-radius: 10px; border: 2px solid #00ff88;">
+                            <code style="font-size: 1.3em;">${correctFlag}</code>
+                        </div>
+                        <p style="margin-top: 30px; color: #888;">You are a true Web Inspector Master! 🏆</p>
+                    </div>
+                `;
+            } else {
+                console.log("%c❌ Wrong flag! Keep searching...", "color: #ff0055; font-size: 16px;");
+            }
+        };
+
+        console.log("%c💡 Tip: When you think you have the complete flag, type: checkFlag('YOUR_FLAG_HERE')", "color: #888;");
+
+        // SOLUTION GUIDE (visible in source):
+        // =====================================
+        // FLAG PARTS LOCATIONS:
+        // Part 1: HTML comment in <head> section
+        // Part 2: CSS comment in <style> section  
+        // Part 3: CSS comment near keyframes
+        // Part 4: JavaScript comment (this file)
+        // Part 5: Hidden div with class "hidden-clue"
+        //
+        // COMPLETE FLAG: CYBERDUNE{w3b_1nsp3ct0r_m4st3r_2024_m3t4d4t4}
+        // =====================================
+    </script>
+
+    <!-- Final HTML comment -->
+    <!-- You've reached the end of the HTML. Did you find all 5 parts? -->
+    <!-- Part 1: HTML comment (head) -->
+    <!-- Part 2: CSS comment -->
+    <!-- Part 3: CSS comment (keyframes area) -->
+    <!-- Part 4: JavaScript -->
+    <!-- Part 5: Hidden div -->
+</body>
+</html>
